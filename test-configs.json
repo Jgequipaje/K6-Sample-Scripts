@@ -1,0 +1,82 @@
+{
+  "smoke": {
+    "description": "Minimal load test to verify system works",
+    "stages": [{ "duration": "30s", "target": 1 }],
+    "thresholds": {
+      "http_req_duration": ["p(95) < 350"],
+      "checks": ["rate>0.90"],
+      "iteration_duration": ["p(95)<8000"],
+      "group_duration{group:::Order Management}": ["p(95)<550"],
+      "authentication_rate": ["rate>0.9"],
+      "successful_orders": ["count>5"]
+    }
+  },
+  "load": {
+    "description": "Normal load test to assess system performance under expected traffic",
+    "stages": [
+      { "duration": "2m", "target": 10 },
+      { "duration": "5m", "target": 10 },
+      { "duration": "2m", "target": 0 }
+    ],
+    "thresholds": {
+      "http_req_duration": ["p(95) < 350"],
+      "checks": ["rate>0.90"],
+      "iteration_duration": ["p(95)<8000"],
+      "group_duration{group:::Order Management}": ["p(95)<550"],
+      "authentication_rate": ["rate>0.9"],
+      "successful_orders": ["count>5"]
+    }
+  },
+  "stress": {
+    "description": "Push system beyond normal capacity to find breaking point",
+    "stages": [
+      { "duration": "2m", "target": 10 },
+      { "duration": "5m", "target": 50 },
+      { "duration": "2m", "target": 100 },
+      { "duration": "5m", "target": 100 },
+      { "duration": "2m", "target": 0 }
+    ],
+    "thresholds": {
+      "http_req_duration": ["p(95) < 350"],
+      "checks": ["rate>0.90"],
+      "iteration_duration": ["p(95)<8000"],
+      "group_duration{group:::Order Management}": ["p(95)<550"],
+      "authentication_rate": ["rate>0.9"],
+      "successful_orders": ["count>5"]
+    }
+  },
+  "spike": {
+    "description": "Sudden surge of traffic to test system resilience",
+    "stages": [
+      { "duration": "10s", "target": 5 },
+      { "duration": "1m", "target": 100 },
+      { "duration": "10s", "target": 5 },
+      { "duration": "3m", "target": 5 },
+      { "duration": "10s", "target": 0 }
+    ],
+    "thresholds": {
+      "http_req_duration": ["p(95) < 350"],
+      "checks": ["rate>0.90"],
+      "iteration_duration": ["p(95)<8000"],
+      "group_duration{group:::Order Management}": ["p(95)<550"],
+      "authentication_rate": ["rate>0.9"],
+      "successful_orders": ["count>5"]
+    }
+  },
+  "soak": {
+    "description": "Extended duration test to find memory leaks and degradation",
+    "stages": [
+      { "duration": "2m", "target": 20 },
+      { "duration": "3h", "target": 20 },
+      { "duration": "2m", "target": 0 }
+    ],
+    "thresholds": {
+      "http_req_duration": ["p(95) < 350"],
+      "checks": ["rate>0.90"],
+      "iteration_duration": ["p(95)<8000"],
+      "group_duration{group:::Order Management}": ["p(95)<550"],
+      "authentication_rate": ["rate>0.9"],
+      "successful_orders": ["count>5"]
+    }
+  }
+}
